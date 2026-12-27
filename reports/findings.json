@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-27T21:58:53+00:00",
+  "sources": [
+    {
+      "target": "examples/brotherhood-homepage-snapshot.txt",
+      "kind": "text"
+    },
+    {
+      "target": "examples/brotherhood-listings.csv",
+      "kind": "csv"
+    }
+  ],
+  "checks_run": 15,
+  "summary": {
+    "info": 0,
+    "low": 2,
+    "medium": 10,
+    "high": 0,
+    "critical": 0
+  },
+  "findings": [
+    {
+      "rule": "undated-count",
+      "severity": "medium",
+      "title": "Public count published with no as-of date",
+      "evidence": "31 open roles",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Render the count from data with an 'as of <date>' stamp, or drop the number. An undated count cannot be verified and silently goes stale."
+    },
+    {
+      "rule": "undated-count",
+      "severity": "medium",
+      "title": "Public count published with no as-of date",
+      "evidence": "387 members",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Render the count from data with an 'as of <date>' stamp, or drop the number. An undated count cannot be verified and silently goes stale."
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings show identical stipend",
+      "evidence": "₹8,000 to ₹12,000",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Verify each role's terms individually, or state plainly that terms are cohort-standard. Identical terms read as defaults."
+    },
+    {
+      "rule": "entity-mismatch",
+      "severity": "medium",
+      "title": "Operating entity does not obviously match the venture",
+      "evidence": "Hardware Engineering Intern: Brotherhood Intelligence → operated by Brotherhood Consulting",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "If the mapping is correct, explain it on the card; applicants should not have to guess who employs them."
+    },
+    {
+      "rule": "entity-mismatch",
+      "severity": "medium",
+      "title": "Operating entity does not obviously match the venture",
+      "evidence": "Embedded Systems and Firmware Intern: Brotherhood Intelligence → operated by Brotherhood Consulting",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "If the mapping is correct, explain it on the card; applicants should not have to guess who employs them."
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical stipend_inr_month",
+      "evidence": "stipend_inr_month = 8000-12000",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms."
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical hours_week",
+      "evidence": "hours_week = 20",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms."
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical seats_left",
+      "evidence": "seats_left = 1",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms."
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical apply_by",
+      "evidence": "apply_by = 2027-01-31",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms."
+    },
+    {
+      "rule": "snapshot-drift",
+      "severity": "medium",
+      "title": "Public count changed since baseline snapshot",
+      "evidence": "members: 386 -> 387",
+      "source": "examples/yesterday-snapshot.txt",
+      "fix": "Date-stamp public counts so drift is verifiable, not silent."
+    },
+    {
+      "rule": "singular-grammar",
+      "severity": "low",
+      "title": "Singular count with plural noun",
+      "evidence": "1 posts",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Pluralise by count in the template (1 post / 2 posts). Small, but it is the kind of detail applicants read as care."
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "low",
+      "title": "All 6 listings show identical seats left (1)",
+      "evidence": "Seats left: 1 × 6",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Drive seats-left from the application store so it moves as seats fill; a frozen number is not information."
+    }
+  ]
+}

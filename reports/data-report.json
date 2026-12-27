@@ -1,0 +1,262 @@
+{
+  "source": "examples/brotherhood-listings.csv",
+  "profile": {
+    "rows": 6,
+    "columns": {
+      "title": {
+        "type": "string",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 6,
+        "uniqueness_pct": 100.0,
+        "top_values": [
+          [
+            "Graphic Design Intern",
+            1
+          ],
+          [
+            "Motion Graphics and Video Editing Intern",
+            1
+          ],
+          [
+            "Content Writing and Copywriting Intern",
+            1
+          ],
+          [
+            "Social Media and Brand Creative Intern",
+            1
+          ],
+          [
+            "Hardware Engineering Intern",
+            1
+          ]
+        ]
+      },
+      "venture": {
+        "type": "string",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 2,
+        "uniqueness_pct": 33.33,
+        "top_values": [
+          [
+            "Brotherhood Media / Studios",
+            4
+          ],
+          [
+            "Brotherhood Intelligence",
+            2
+          ]
+        ]
+      },
+      "operating_entity": {
+        "type": "string",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 2,
+        "uniqueness_pct": 33.33,
+        "top_values": [
+          [
+            "Brotherhood Productions and Studios",
+            4
+          ],
+          [
+            "Brotherhood Consulting",
+            2
+          ]
+        ]
+      },
+      "stipend_inr_month": {
+        "type": "string",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 1,
+        "uniqueness_pct": 16.67,
+        "top_values": [
+          [
+            "8000-12000",
+            6
+          ]
+        ]
+      },
+      "location": {
+        "type": "string",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 2,
+        "uniqueness_pct": 33.33,
+        "top_values": [
+          [
+            "Remote (India)",
+            4
+          ],
+          [
+            "Hybrid, Greater Noida",
+            2
+          ]
+        ]
+      },
+      "duration": {
+        "type": "string",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 1,
+        "uniqueness_pct": 16.67,
+        "top_values": [
+          [
+            "3 months",
+            6
+          ]
+        ]
+      },
+      "hours_week": {
+        "type": "integer",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 1,
+        "uniqueness_pct": 16.67,
+        "numeric": {
+          "min": 20.0,
+          "max": 20.0,
+          "mean": 20.0,
+          "median": 20.0,
+          "stdev": 0.0,
+          "q1": 20.0,
+          "q3": 20.0,
+          "outliers_iqr": 0
+        }
+      },
+      "seats_left": {
+        "type": "integer",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 1,
+        "uniqueness_pct": 16.67,
+        "numeric": {
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "outliers_iqr": 0
+        }
+      },
+      "apply_by": {
+        "type": "date",
+        "rows": 6,
+        "nulls": 0,
+        "completeness_pct": 100.0,
+        "distinct": 1,
+        "uniqueness_pct": 16.67,
+        "date_range": {
+          "min": "2027-01-31",
+          "max": "2027-01-31"
+        }
+      }
+    },
+    "duplicate_rows": 0
+  },
+  "contract": [
+    {
+      "expectation": "row_count_between",
+      "column": null,
+      "passed": true,
+      "evidence": "6 rows, expected [1, 10000]"
+    },
+    {
+      "expectation": "not_null",
+      "column": "title",
+      "passed": true,
+      "evidence": "0 null value(s) in 6 rows"
+    },
+    {
+      "expectation": "unique",
+      "column": "title",
+      "passed": true,
+      "evidence": "all values unique"
+    },
+    {
+      "expectation": "not_null",
+      "column": "operating_entity",
+      "passed": true,
+      "evidence": "0 null value(s) in 6 rows"
+    },
+    {
+      "expectation": "between",
+      "column": "seats_left",
+      "passed": true,
+      "evidence": "0 value(s) outside [1, 1000]: []"
+    },
+    {
+      "expectation": "regex",
+      "column": "apply_by",
+      "passed": true,
+      "evidence": "0 value(s) fail /\\d{4}-\\d{2}-\\d{2}/: []"
+    },
+    {
+      "expectation": "in_set",
+      "column": "location",
+      "passed": true,
+      "evidence": "all in set"
+    }
+  ],
+  "drift": {
+    "schema": {
+      "added_columns": [],
+      "removed_columns": [],
+      "retyped_columns": {}
+    },
+    "rows": {
+      "baseline": 6,
+      "current": 6
+    },
+    "columns": {
+      "apply_by": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "duration": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "hours_week": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "location": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "operating_entity": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "seats_left": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "stipend_inr_month": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "title": {
+        "psi": 0.0,
+        "band": "stable"
+      },
+      "venture": {
+        "psi": 0.0,
+        "band": "stable"
+      }
+    }
+  }
+}

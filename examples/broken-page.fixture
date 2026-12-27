@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head></head>
+<body>
+<h1>Roles</h1><h1>Again</h1><h3>Skipped level</h3>
+<img src="hero.png">
+<a href="#">Apply</a>
+<a href="/roles"></a>
+<button></button>
+<form><input type="email" name="email" placeholder="Email"></form>
+<p id="x">Lorem ipsum TODO</p><p id="x">dup</p>
+<p>1 posts · 42 members</p>
+<p>Apply by 1 Jan 2020</p>
+</body></html>

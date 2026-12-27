@@ -1,0 +1,79 @@
+technique,detail,expected
+boundary-value,"field=seats_left, case=min-1, value=-1, unit=seats, partition=invalid",rejected / flagged
+boundary-value,"field=seats_left, case=min, value=0, unit=seats, partition=valid",accepted
+boundary-value,"field=seats_left, case=min+1, value=1, unit=seats, partition=valid",accepted
+boundary-value,"field=seats_left, case=nominal, value=250, unit=seats, partition=valid",accepted
+boundary-value,"field=seats_left, case=max-1, value=499, unit=seats, partition=valid",accepted
+boundary-value,"field=seats_left, case=max, value=500, unit=seats, partition=valid",accepted
+boundary-value,"field=seats_left, case=max+1, value=501, unit=seats, partition=invalid",rejected / flagged
+equivalence-partition,"field=seats_left, partition=below range (< 0 seats), representative=-1",rejected / flagged
+equivalence-partition,"field=seats_left, partition=in range (0–500 seats), representative=250",accepted
+equivalence-partition,"field=seats_left, partition=above range (> 500 seats), representative=501",rejected / flagged
+equivalence-partition,"field=seats_left, partition=empty / missing, representative=",rejected / flagged
+equivalence-partition,"field=seats_left, partition=non-numeric text, representative=abc",rejected / flagged
+boundary-value,"field=hours_week, case=min-1, value=0, unit=hrs/week, partition=invalid",rejected / flagged
+boundary-value,"field=hours_week, case=min, value=1, unit=hrs/week, partition=valid",accepted
+boundary-value,"field=hours_week, case=min+1, value=2, unit=hrs/week, partition=valid",accepted
+boundary-value,"field=hours_week, case=nominal, value=30, unit=hrs/week, partition=valid",accepted
+boundary-value,"field=hours_week, case=max-1, value=59, unit=hrs/week, partition=valid",accepted
+boundary-value,"field=hours_week, case=max, value=60, unit=hrs/week, partition=valid",accepted
+boundary-value,"field=hours_week, case=max+1, value=61, unit=hrs/week, partition=invalid",rejected / flagged
+equivalence-partition,"field=hours_week, partition=below range (< 1 hrs/week), representative=0",rejected / flagged
+equivalence-partition,"field=hours_week, partition=in range (1–60 hrs/week), representative=30",accepted
+equivalence-partition,"field=hours_week, partition=above range (> 60 hrs/week), representative=61",rejected / flagged
+equivalence-partition,"field=hours_week, partition=empty / missing, representative=",rejected / flagged
+equivalence-partition,"field=hours_week, partition=non-numeric text, representative=abc",rejected / flagged
+boundary-value,"field=stipend_inr_month, case=min-1, value=-1, unit=INR/month, partition=invalid",rejected / flagged
+boundary-value,"field=stipend_inr_month, case=min, value=0, unit=INR/month, partition=valid",accepted
+boundary-value,"field=stipend_inr_month, case=min+1, value=1, unit=INR/month, partition=valid",accepted
+boundary-value,"field=stipend_inr_month, case=nominal, value=100000, unit=INR/month, partition=valid",accepted
+boundary-value,"field=stipend_inr_month, case=max-1, value=199999, unit=INR/month, partition=valid",accepted
+boundary-value,"field=stipend_inr_month, case=max, value=200000, unit=INR/month, partition=valid",accepted
+boundary-value,"field=stipend_inr_month, case=max+1, value=200001, unit=INR/month, partition=invalid",rejected / flagged
+equivalence-partition,"field=stipend_inr_month, partition=below range (< 0 INR/month), representative=-1",rejected / flagged
+equivalence-partition,"field=stipend_inr_month, partition=in range (0–200000 INR/month), representative=100000",accepted
+equivalence-partition,"field=stipend_inr_month, partition=above range (> 200000 INR/month), representative=200001",rejected / flagged
+equivalence-partition,"field=stipend_inr_month, partition=empty / missing, representative=",rejected / flagged
+equivalence-partition,"field=stipend_inr_month, partition=non-numeric text, representative=abc",rejected / flagged
+decision-table,"fields_complete=True, seats_available=True, deadline_future=True, entity_explained=True",publish
+decision-table,"fields_complete=True, seats_available=True, deadline_future=True, entity_explained=False",publish with entity note
+decision-table,"fields_complete=True, seats_available=True, deadline_future=False, entity_explained=True",block publish
+decision-table,"fields_complete=True, seats_available=True, deadline_future=False, entity_explained=False",block publish
+decision-table,"fields_complete=True, seats_available=False, deadline_future=True, entity_explained=True",block publish
+decision-table,"fields_complete=True, seats_available=False, deadline_future=True, entity_explained=False",block publish
+decision-table,"fields_complete=True, seats_available=False, deadline_future=False, entity_explained=True",block publish
+decision-table,"fields_complete=True, seats_available=False, deadline_future=False, entity_explained=False",block publish
+decision-table,"fields_complete=False, seats_available=True, deadline_future=True, entity_explained=True",block publish
+decision-table,"fields_complete=False, seats_available=True, deadline_future=True, entity_explained=False",block publish
+decision-table,"fields_complete=False, seats_available=True, deadline_future=False, entity_explained=True",block publish
+decision-table,"fields_complete=False, seats_available=True, deadline_future=False, entity_explained=False",block publish
+decision-table,"fields_complete=False, seats_available=False, deadline_future=True, entity_explained=True",block publish
+decision-table,"fields_complete=False, seats_available=False, deadline_future=True, entity_explained=False",block publish
+decision-table,"fields_complete=False, seats_available=False, deadline_future=False, entity_explained=True",block publish
+decision-table,"fields_complete=False, seats_available=False, deadline_future=False, entity_explained=False",block publish
+state-transition,"from=draft, to=draft",rejected
+state-transition,"from=draft, to=published",allowed
+state-transition,"from=draft, to=closed",rejected
+state-transition,"from=draft, to=archived",allowed
+state-transition,"from=published, to=draft",rejected
+state-transition,"from=published, to=published",rejected
+state-transition,"from=published, to=closed",allowed
+state-transition,"from=published, to=archived",allowed
+state-transition,"from=closed, to=draft",rejected
+state-transition,"from=closed, to=published",allowed
+state-transition,"from=closed, to=closed",rejected
+state-transition,"from=closed, to=archived",allowed
+state-transition,"from=archived, to=draft",rejected
+state-transition,"from=archived, to=published",rejected
+state-transition,"from=archived, to=closed",rejected
+state-transition,"from=archived, to=archived",rejected
+temporal-boundary,"case=yesterday, apply_by=2026-12-26",auto-archived
+temporal-boundary,"case=today, apply_by=2026-12-27","last day, still open"
+temporal-boundary,"case=tomorrow, apply_by=2026-12-28",open
+temporal-boundary,"case=far future, apply_by=2027-12-27","open, verify year"
+pairwise-combinatorial,"venture=Brotherhood Intelligence, location=Hybrid, Greater Noida, device=desktop, auth_state=anonymous",pair covered
+pairwise-combinatorial,"venture=Brotherhood Media / Studios, location=Hybrid, Greater Noida, device=mobile, auth_state=signed-in",pair covered
+pairwise-combinatorial,"venture=Brotherhood Media / Studios, location=Remote (India), device=desktop, auth_state=signed-in",pair covered
+pairwise-combinatorial,"venture=Brotherhood Intelligence, location=Remote (India), device=mobile, auth_state=anonymous",pair covered
+pairwise-combinatorial,"venture=Brotherhood Media / Studios, location=Remote (India), device=desktop, auth_state=anonymous",pair covered
+pairwise-combinatorial,"venture=Brotherhood Intelligence, location=Hybrid, Greater Noida, device=mobile, auth_state=signed-in",pair covered

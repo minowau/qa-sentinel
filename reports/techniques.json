@@ -1,0 +1,937 @@
+{
+  "techniques_applied": [
+    "boundary-value",
+    "equivalence-partition",
+    "pairwise-combinatorial",
+    "decision-table",
+    "state-transition",
+    "temporal-boundary",
+    "metamorphic",
+    "property-based-fuzzing",
+    "mutation-testing",
+    "data-profiling",
+    "outlier-detection",
+    "fuzzy-duplicates",
+    "wcag-contrast",
+    "security-static",
+    "performance-budget",
+    "seo-social",
+    "risk-prioritisation",
+    "traceability",
+    "exploratory-charters",
+    "determinism"
+  ],
+  "test_design_cases": [
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "min-1",
+      "value": -1,
+      "unit": "seats",
+      "partition": "invalid",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "min",
+      "value": 0,
+      "unit": "seats",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "min+1",
+      "value": 1,
+      "unit": "seats",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "nominal",
+      "value": 250,
+      "unit": "seats",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "max-1",
+      "value": 499,
+      "unit": "seats",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "max",
+      "value": 500,
+      "unit": "seats",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "seats_left",
+      "case": "max+1",
+      "value": 501,
+      "unit": "seats",
+      "partition": "invalid",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "seats_left",
+      "partition": "below range (< 0 seats)",
+      "representative": -1,
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "seats_left",
+      "partition": "in range (0–500 seats)",
+      "representative": 250,
+      "expected": "accepted"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "seats_left",
+      "partition": "above range (> 500 seats)",
+      "representative": 501,
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "seats_left",
+      "partition": "empty / missing",
+      "representative": "",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "seats_left",
+      "partition": "non-numeric text",
+      "representative": "abc",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "min-1",
+      "value": 0,
+      "unit": "hrs/week",
+      "partition": "invalid",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "min",
+      "value": 1,
+      "unit": "hrs/week",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "min+1",
+      "value": 2,
+      "unit": "hrs/week",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "nominal",
+      "value": 30,
+      "unit": "hrs/week",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "max-1",
+      "value": 59,
+      "unit": "hrs/week",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "max",
+      "value": 60,
+      "unit": "hrs/week",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "hours_week",
+      "case": "max+1",
+      "value": 61,
+      "unit": "hrs/week",
+      "partition": "invalid",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "hours_week",
+      "partition": "below range (< 1 hrs/week)",
+      "representative": 0,
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "hours_week",
+      "partition": "in range (1–60 hrs/week)",
+      "representative": 30,
+      "expected": "accepted"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "hours_week",
+      "partition": "above range (> 60 hrs/week)",
+      "representative": 61,
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "hours_week",
+      "partition": "empty / missing",
+      "representative": "",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "hours_week",
+      "partition": "non-numeric text",
+      "representative": "abc",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "min-1",
+      "value": -1,
+      "unit": "INR/month",
+      "partition": "invalid",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "min",
+      "value": 0,
+      "unit": "INR/month",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "min+1",
+      "value": 1,
+      "unit": "INR/month",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "nominal",
+      "value": 100000,
+      "unit": "INR/month",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "max-1",
+      "value": 199999,
+      "unit": "INR/month",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "max",
+      "value": 200000,
+      "unit": "INR/month",
+      "partition": "valid",
+      "expected": "accepted"
+    },
+    {
+      "technique": "boundary-value",
+      "field": "stipend_inr_month",
+      "case": "max+1",
+      "value": 200001,
+      "unit": "INR/month",
+      "partition": "invalid",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "stipend_inr_month",
+      "partition": "below range (< 0 INR/month)",
+      "representative": -1,
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "stipend_inr_month",
+      "partition": "in range (0–200000 INR/month)",
+      "representative": 100000,
+      "expected": "accepted"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "stipend_inr_month",
+      "partition": "above range (> 200000 INR/month)",
+      "representative": 200001,
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "stipend_inr_month",
+      "partition": "empty / missing",
+      "representative": "",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "equivalence-partition",
+      "field": "stipend_inr_month",
+      "partition": "non-numeric text",
+      "representative": "abc",
+      "expected": "rejected / flagged"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": true,
+      "deadline_future": true,
+      "entity_explained": true,
+      "expected": "publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": true,
+      "deadline_future": true,
+      "entity_explained": false,
+      "expected": "publish with entity note"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": true,
+      "deadline_future": false,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": true,
+      "deadline_future": false,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": false,
+      "deadline_future": true,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": false,
+      "deadline_future": true,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": false,
+      "deadline_future": false,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": true,
+      "seats_available": false,
+      "deadline_future": false,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": true,
+      "deadline_future": true,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": true,
+      "deadline_future": true,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": true,
+      "deadline_future": false,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": true,
+      "deadline_future": false,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": false,
+      "deadline_future": true,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": false,
+      "deadline_future": true,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": false,
+      "deadline_future": false,
+      "entity_explained": true,
+      "expected": "block publish"
+    },
+    {
+      "technique": "decision-table",
+      "fields_complete": false,
+      "seats_available": false,
+      "deadline_future": false,
+      "entity_explained": false,
+      "expected": "block publish"
+    },
+    {
+      "technique": "state-transition",
+      "from": "draft",
+      "to": "draft",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "draft",
+      "to": "published",
+      "expected": "allowed"
+    },
+    {
+      "technique": "state-transition",
+      "from": "draft",
+      "to": "closed",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "draft",
+      "to": "archived",
+      "expected": "allowed"
+    },
+    {
+      "technique": "state-transition",
+      "from": "published",
+      "to": "draft",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "published",
+      "to": "published",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "published",
+      "to": "closed",
+      "expected": "allowed"
+    },
+    {
+      "technique": "state-transition",
+      "from": "published",
+      "to": "archived",
+      "expected": "allowed"
+    },
+    {
+      "technique": "state-transition",
+      "from": "closed",
+      "to": "draft",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "closed",
+      "to": "published",
+      "expected": "allowed"
+    },
+    {
+      "technique": "state-transition",
+      "from": "closed",
+      "to": "closed",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "closed",
+      "to": "archived",
+      "expected": "allowed"
+    },
+    {
+      "technique": "state-transition",
+      "from": "archived",
+      "to": "draft",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "archived",
+      "to": "published",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "archived",
+      "to": "closed",
+      "expected": "rejected"
+    },
+    {
+      "technique": "state-transition",
+      "from": "archived",
+      "to": "archived",
+      "expected": "rejected"
+    },
+    {
+      "technique": "temporal-boundary",
+      "case": "yesterday",
+      "apply_by": "2026-12-26",
+      "expected": "auto-archived"
+    },
+    {
+      "technique": "temporal-boundary",
+      "case": "today",
+      "apply_by": "2026-12-27",
+      "expected": "last day, still open"
+    },
+    {
+      "technique": "temporal-boundary",
+      "case": "tomorrow",
+      "apply_by": "2026-12-28",
+      "expected": "open"
+    },
+    {
+      "technique": "temporal-boundary",
+      "case": "far future",
+      "apply_by": "2027-12-27",
+      "expected": "open, verify year"
+    }
+  ],
+  "pairwise": {
+    "factors": {
+      "venture": [
+        "Brotherhood Intelligence",
+        "Brotherhood Media / Studios"
+      ],
+      "location": [
+        "Hybrid, Greater Noida",
+        "Remote (India)"
+      ],
+      "device": [
+        "mobile",
+        "desktop"
+      ],
+      "auth_state": [
+        "anonymous",
+        "signed-in"
+      ]
+    },
+    "cases": [
+      {
+        "venture": "Brotherhood Intelligence",
+        "location": "Hybrid, Greater Noida",
+        "device": "desktop",
+        "auth_state": "anonymous"
+      },
+      {
+        "venture": "Brotherhood Media / Studios",
+        "location": "Hybrid, Greater Noida",
+        "device": "mobile",
+        "auth_state": "signed-in"
+      },
+      {
+        "venture": "Brotherhood Media / Studios",
+        "location": "Remote (India)",
+        "device": "desktop",
+        "auth_state": "signed-in"
+      },
+      {
+        "venture": "Brotherhood Intelligence",
+        "location": "Remote (India)",
+        "device": "mobile",
+        "auth_state": "anonymous"
+      },
+      {
+        "venture": "Brotherhood Media / Studios",
+        "location": "Remote (India)",
+        "device": "desktop",
+        "auth_state": "anonymous"
+      },
+      {
+        "venture": "Brotherhood Intelligence",
+        "location": "Hybrid, Greater Noida",
+        "device": "mobile",
+        "auth_state": "signed-in"
+      }
+    ],
+    "pairs_total": 24,
+    "pairs_covered": 24,
+    "coverage_pct": 100.0,
+    "pairwise_cases": 6,
+    "full_cartesian_cases": 16
+  },
+  "profile": {
+    "rows": 6,
+    "columns": {
+      "title": {
+        "nulls": 0,
+        "distinct": 6,
+        "null_pct": 0.0
+      },
+      "venture": {
+        "nulls": 0,
+        "distinct": 2,
+        "null_pct": 0.0
+      },
+      "operating_entity": {
+        "nulls": 0,
+        "distinct": 2,
+        "null_pct": 0.0
+      },
+      "stipend_inr_month": {
+        "nulls": 0,
+        "distinct": 1,
+        "null_pct": 0.0,
+        "min": 8000,
+        "max": 12000,
+        "mean": 10000.0
+      },
+      "location": {
+        "nulls": 0,
+        "distinct": 2,
+        "null_pct": 0.0
+      },
+      "duration": {
+        "nulls": 0,
+        "distinct": 1,
+        "null_pct": 0.0,
+        "min": 3,
+        "max": 3,
+        "mean": 3.0
+      },
+      "hours_week": {
+        "nulls": 0,
+        "distinct": 1,
+        "null_pct": 0.0,
+        "min": 20,
+        "max": 20,
+        "mean": 20.0
+      },
+      "seats_left": {
+        "nulls": 0,
+        "distinct": 1,
+        "null_pct": 0.0,
+        "min": 1,
+        "max": 1,
+        "mean": 1.0
+      },
+      "apply_by": {
+        "nulls": 0,
+        "distinct": 1,
+        "null_pct": 0.0,
+        "min": 1,
+        "max": 2027,
+        "mean": 686.3
+      }
+    }
+  },
+  "risk_backlog": [
+    {
+      "rule": "undated-count",
+      "severity": "medium",
+      "title": "Public count published with no as-of date",
+      "evidence": "31 open roles",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Render the count from data with an 'as of <date>' stamp, or drop the number. An undated count cannot be verified and silently goes stale.",
+      "impact": 4,
+      "likelihood": 5,
+      "rpn": 20
+    },
+    {
+      "rule": "undated-count",
+      "severity": "medium",
+      "title": "Public count published with no as-of date",
+      "evidence": "387 members",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Render the count from data with an 'as of <date>' stamp, or drop the number. An undated count cannot be verified and silently goes stale.",
+      "impact": 4,
+      "likelihood": 5,
+      "rpn": 20
+    },
+    {
+      "rule": "entity-mismatch",
+      "severity": "medium",
+      "title": "Operating entity does not obviously match the venture",
+      "evidence": "Hardware Engineering Intern: Brotherhood Intelligence → operated by Brotherhood Consulting",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "If the mapping is correct, explain it on the card; applicants should not have to guess who employs them.",
+      "impact": 4,
+      "likelihood": 4,
+      "rpn": 16
+    },
+    {
+      "rule": "entity-mismatch",
+      "severity": "medium",
+      "title": "Operating entity does not obviously match the venture",
+      "evidence": "Embedded Systems and Firmware Intern: Brotherhood Intelligence → operated by Brotherhood Consulting",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "If the mapping is correct, explain it on the card; applicants should not have to guess who employs them.",
+      "impact": 4,
+      "likelihood": 4,
+      "rpn": 16
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings show identical stipend",
+      "evidence": "₹8,000 to ₹12,000",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Verify each role's terms individually, or state plainly that terms are cohort-standard. Identical terms read as defaults.",
+      "impact": 3,
+      "likelihood": 5,
+      "rpn": 15
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical stipend_inr_month",
+      "evidence": "stipend_inr_month = 8000-12000",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms.",
+      "impact": 3,
+      "likelihood": 5,
+      "rpn": 15
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical hours_week",
+      "evidence": "hours_week = 20",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms.",
+      "impact": 3,
+      "likelihood": 5,
+      "rpn": 15
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical seats_left",
+      "evidence": "seats_left = 1",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms.",
+      "impact": 3,
+      "likelihood": 5,
+      "rpn": 15
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "medium",
+      "title": "All 6 listings share identical apply_by",
+      "evidence": "apply_by = 2027-01-31",
+      "source": "examples/brotherhood-listings.csv",
+      "fix": "Verify per role, or label as cohort-standard terms.",
+      "impact": 3,
+      "likelihood": 5,
+      "rpn": 15
+    },
+    {
+      "rule": "identical-terms",
+      "severity": "low",
+      "title": "All 6 listings show identical seats left (1)",
+      "evidence": "Seats left: 1 × 6",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Drive seats-left from the application store so it moves as seats fill; a frozen number is not information.",
+      "impact": 3,
+      "likelihood": 5,
+      "rpn": 15
+    },
+    {
+      "rule": "snapshot-drift",
+      "severity": "medium",
+      "title": "Public count changed since baseline snapshot",
+      "evidence": "members: 386 -> 387",
+      "source": "examples/yesterday-snapshot.txt",
+      "fix": "Date-stamp public counts so drift is verifiable, not silent.",
+      "impact": 2,
+      "likelihood": 2,
+      "rpn": 4
+    },
+    {
+      "rule": "singular-grammar",
+      "severity": "low",
+      "title": "Singular count with plural noun",
+      "evidence": "1 posts",
+      "source": "examples/brotherhood-homepage-snapshot.txt",
+      "fix": "Pluralise by count in the template (1 post / 2 posts). Small, but it is the kind of detail applicants read as care.",
+      "impact": 2,
+      "likelihood": 2,
+      "rpn": 4
+    }
+  ],
+  "charters": [
+    {
+      "charter": "Explore entity behaviour with invalid/edge data to discover defects static checks cannot see",
+      "timebox_min": 45,
+      "area": "entity"
+    },
+    {
+      "charter": "Explore identical behaviour with invalid/edge data to discover defects static checks cannot see",
+      "timebox_min": 45,
+      "area": "identical"
+    },
+    {
+      "charter": "Explore singular behaviour with invalid/edge data to discover defects static checks cannot see",
+      "timebox_min": 45,
+      "area": "singular"
+    },
+    {
+      "charter": "Explore snapshot behaviour with invalid/edge data to discover defects static checks cannot see",
+      "timebox_min": 45,
+      "area": "snapshot"
+    },
+    {
+      "charter": "Explore undated behaviour with invalid/edge data to discover defects static checks cannot see",
+      "timebox_min": 45,
+      "area": "undated"
+    }
+  ],
+  "determinism_hash": "7532a31bd0d8c3d8",
+  "metamorphic": [
+    {
+      "relation": "MR1 row-order invariance",
+      "passed": true
+    },
+    {
+      "relation": "MR2 whitespace invariance",
+      "passed": true
+    },
+    {
+      "relation": "MR3 duplicate injection is detected",
+      "passed": true
+    }
+  ],
+  "fuzzing": {
+    "iterations": 200,
+    "seed": 42,
+    "crashes": 0,
+    "nondeterministic": 0,
+    "mutations_exercised": {
+      "zero-seats": 23,
+      "huge-stipend": 27,
+      "past-deadline": 24,
+      "script-injection": 27,
+      "emoji-title": 14,
+      "blank-field": 23,
+      "unicode-title": 18,
+      "negative-hours": 16,
+      "bad-date": 20,
+      "duplicate-row": 8
+    },
+    "passed": true
+  },
+  "mutation": {
+    "mutants": 7,
+    "killed": 7,
+    "score_pct": 100.0,
+    "details": [
+      {
+        "mutant": "expire deadline",
+        "expected_rule": "expired-deadline",
+        "killed": true
+      },
+      {
+        "mutant": "zero seats",
+        "expected_rule": "csv-seats",
+        "killed": true
+      },
+      {
+        "mutant": "blank entity",
+        "expected_rule": "csv-missing-field",
+        "killed": true
+      },
+      {
+        "mutant": "blank stipend",
+        "expected_rule": "csv-missing-field",
+        "killed": true
+      },
+      {
+        "mutant": "non-numeric seats",
+        "expected_rule": "csv-seats",
+        "killed": true
+      },
+      {
+        "mutant": "bad date format",
+        "expected_rule": "csv-date",
+        "killed": true
+      },
+      {
+        "mutant": "duplicate listing",
+        "expected_rule": "csv-duplicate",
+        "killed": true
+      }
+    ]
+  },
+  "outliers": {
+    "seats_left": [],
+    "hours_week": []
+  }
+}

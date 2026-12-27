@@ -1,0 +1,14 @@
+test_id,area,steps,expected,actual,result,severity,evidence,retest_status
+TC-01,undated-count,Re-run QA Sentinel on examples/brotherhood-homepage-snapshot.txt,No finding for this rule,Public count published with no as-of date,Fail,medium,31 open roles,Not retested
+TC-02,undated-count,Re-run QA Sentinel on examples/brotherhood-homepage-snapshot.txt,No finding for this rule,Public count published with no as-of date,Fail,medium,387 members,Not retested
+TC-03,identical-terms,Re-run QA Sentinel on examples/brotherhood-homepage-snapshot.txt,No finding for this rule,All 6 listings show identical stipend,Fail,medium,"₹8,000 to ₹12,000",Not retested
+TC-04,entity-mismatch,Re-run QA Sentinel on examples/brotherhood-listings.csv,No finding for this rule,Operating entity does not obviously match the venture,Fail,medium,Hardware Engineering Intern: Brotherhood Intelligence → operated by Brotherhood Consulting,Not retested
+TC-05,entity-mismatch,Re-run QA Sentinel on examples/brotherhood-listings.csv,No finding for this rule,Operating entity does not obviously match the venture,Fail,medium,Embedded Systems and Firmware Intern: Brotherhood Intelligence → operated by Brotherhood Consulting,Not retested
+TC-06,identical-terms,Re-run QA Sentinel on examples/brotherhood-listings.csv,No finding for this rule,All 6 listings share identical stipend_inr_month,Fail,medium,stipend_inr_month = 8000-12000,Not retested
+TC-07,identical-terms,Re-run QA Sentinel on examples/brotherhood-listings.csv,No finding for this rule,All 6 listings share identical hours_week,Fail,medium,hours_week = 20,Not retested
+TC-08,identical-terms,Re-run QA Sentinel on examples/brotherhood-listings.csv,No finding for this rule,All 6 listings share identical seats_left,Fail,medium,seats_left = 1,Not retested
+TC-09,identical-terms,Re-run QA Sentinel on examples/brotherhood-listings.csv,No finding for this rule,All 6 listings share identical apply_by,Fail,medium,apply_by = 2027-01-31,Not retested
+TC-10,snapshot-drift,Re-run QA Sentinel on examples/yesterday-snapshot.txt,No finding for this rule,Public count changed since baseline snapshot,Fail,medium,members: 386 -> 387,Not retested
+TC-11,singular-grammar,Re-run QA Sentinel on examples/brotherhood-homepage-snapshot.txt,No finding for this rule,Singular count with plural noun,Fail,low,1 posts,Not retested
+TC-12,identical-terms,Re-run QA Sentinel on examples/brotherhood-homepage-snapshot.txt,No finding for this rule,All 6 listings show identical seats left (1),Fail,low,Seats left: 1 × 6,Not retested
+TC-13,regression,Re-run QA Sentinel on all sources,Zero findings at/above gate,12 findings,Fail,,2026-12-27T21:58:53+00:00,Not retested

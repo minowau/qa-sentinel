@@ -1,0 +1,41 @@
+{
+  "expectations": [
+    {
+      "max": 10000,
+      "min": 1,
+      "type": "row_count_between"
+    },
+    {
+      "column": "title",
+      "type": "not_null"
+    },
+    {
+      "column": "title",
+      "type": "unique"
+    },
+    {
+      "column": "operating_entity",
+      "type": "not_null"
+    },
+    {
+      "column": "seats_left",
+      "max": 1000,
+      "min": 1,
+      "type": "between"
+    },
+    {
+      "column": "apply_by",
+      "pattern": "\\d{4}-\\d{2}-\\d{2}",
+      "type": "regex"
+    },
+    {
+      "column": "location",
+      "type": "in_set",
+      "values": [
+        "Remote (India)",
+        "Hybrid, Greater Noida"
+      ]
+    }
+  ],
+  "name": "public-listings contract"
+}
