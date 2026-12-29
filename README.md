@@ -1,5 +1,6 @@
 # 🛡️ QA Sentinel
 
+
 **Make every public claim machine-checkable.**
 
 QA Sentinel is a comprehensive, **dependency-free** QA and data-quality tool
